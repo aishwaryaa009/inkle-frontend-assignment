@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Inspect Data</title>
+</head>
+<body>
+    <h1>Data Inspection</h1>
+    <div id="output"></div>
+    <script>
+        fetch('https://685013d7e7c42cfd17974a33.mockapi.io/taxes')
+            .then(response => response.json())
+            .then(data => {
+                const output = document.getElementById('output');
+                
+                // Display sample dates
+                output.innerHTML += '<h2>Sample Dates:</h2><ul>';
+                data.slice(0, 5).forEach(item => {
+                    output.innerHTML += `<li>${item.requestDate}</li>`;
+                });
+                output.innerHTML += '</ul>';
+                
+                // Display unique genders
+                const genders = [...new Set(data.map(item => item.gender))];
+                output.innerHTML += '<h2>Unique Genders:</h2><ul>';
+                genders.forEach(gender => {
+                    output.innerHTML += `<li>${gender}</li>`;
+                });
+                output.innerHTML += '</ul>';
+            })
+            .catch(error => {
+                document.getElementById('output').innerHTML = `<p>Error: ${error.message}</p>`;
+            });
+    </script>
+</body>
+</html>
